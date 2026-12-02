@@ -85,10 +85,14 @@ module project_13_top_module (
         .volume(sw_v1),
         .scaled_sample(scaled1)
     );
+    
+    // Gate volume 2: forced to 00 if sw_v1 is 0
+    wire [1:0] effective_sw_v2;
+    assign effective_sw_v2 = (sw_v1 != 2'b00) ? sw_v2 : 2'b00;
 
     volume_control volume_inst2 (
         .sample(tone2),
-        .volume(sw_v2),
+        .volume(effective_sw_v2),
         .scaled_sample(scaled2)
     );
 
@@ -134,7 +138,7 @@ module project_13_top_module (
     assign aud_sd =
         sw_mic_sel ?
         1'b1 :
-        ((sw_v1 != 0) || (sw_v2 != 0));
+        (sw_v1 != 2'b00);
 
     // --------------------------------------------------
     // 7. Microphone VU meter
@@ -152,7 +156,7 @@ module project_13_top_module (
 
     led_controller led_inst (
         .volume1(sw_v1),
-        .volume2(sw_v2),
+        .volume2(effective_sw_v2),
         .mic_mode(sw_mic_sel),
         .mic_magnitude(mic_magnitude),
         .led(led)
