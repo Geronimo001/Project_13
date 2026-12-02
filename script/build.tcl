@@ -7,7 +7,7 @@
 # ============================================================
 
 # Project paths
-set lab_dir [file dirname [file normalize [info script]]]
+set lab_dir [file dirname [file dirname [file normalize [info script]]]]
 set project_name Project_13
 set project_dir [file join $lab_dir build $project_name]
 set project_file [file join $project_dir "${project_name}.xpr"]
@@ -21,6 +21,7 @@ set rtl_files [list \
     [file join $lab_dir src audio_mixer.v] \
     [file join $lab_dir src volume_control.v] \
     [file join $lab_dir src tone_generator.v] \
+    [file join $lab_dir src microphone_vu_meter.v] \
 ]
 
 # Constraints
